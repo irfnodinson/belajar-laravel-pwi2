@@ -31,7 +31,6 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        // validasi setiap data yang diinputkan
         $request->validate([
             'name_product' => 'required|min:4|max:20',
             'stock_product' => 'required|integer|min:0',
@@ -50,7 +49,7 @@ class ProductController extends Controller
             'desc_product.required' => 'Deskripsi produk wajib diisi.',
         ]);
 
-        // tambahkan data ke database
+        
         Product::create([
             'name_product' => $request->name_product,
             'stock_product' => $request->stock_product,
@@ -64,7 +63,6 @@ class ProductController extends Controller
 
     public function show($id)
     {
-        // detail data sesuai id
         $produk_detail = Product::findOrFail($id);
 
         return view('pages.product.detail', [
@@ -74,7 +72,6 @@ class ProductController extends Controller
 
     public function edit($id)
     {
-        // mengambil 1 data spesifik dari id
         $data_product = Product::findOrFail($id);
 
         return view('pages.product.editProduct', [
@@ -84,7 +81,6 @@ class ProductController extends Controller
 
     public function update($id, Request $request)
     {
-        // validasi data pada form edit
         $request->validate([
             'name_product' => 'required|min:4|max:20',
             'stock_product' => 'required|integer|min:0',
@@ -103,7 +99,6 @@ class ProductController extends Controller
             'desc_product.required' => 'Deskripsi produk wajib diisi.',
         ]);
 
-        // ubah data menggunakan Eloquent ORM
         Product::findOrFail($id)->update([
             'name_product' => $request->name_product,
             'stock_product' => $request->stock_product,
